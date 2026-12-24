@@ -1,0 +1,246 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>冬休みクエスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf7;color:#252331;font:600 16px/1.55 "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}main{max-width:990px;margin:auto;padding:22px 26px 80px}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:15px;background:white;padding:12px;touch-action:manipulation}button{cursor:pointer;font-weight:800}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}.flex,header,nav,.row{display:flex;align-items:center;gap:12px}header,.spread{justify-content:space-between}header{margin-bottom:20px}strong{font-size:21px;letter-spacing:.02em}header button{border:1px solid #dfdce5}svg{vertical-align:middle}.ico{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}.coin{color:#ffcc43;-webkit-text-stroke:1.2px #252331;font-size:23px;line-height:1}
+.hero{position:relative;background:linear-gradient(115deg,#e6dcff,#d5cafa 65%,#c8dafa);border-radius:30px;overflow:hidden;padding:28px 32px;isolation:isolate}.scene{position:absolute;height:100%;right:0;bottom:0;z-index:-1}.date{font-size:14px}h1{font-size:clamp(26px,3.6vw,38px);margin:9px 0 12px;letter-spacing:.025em}.meter{max-width:320px;width:48%;height:14px;background:#ffffffbf;border-radius:20px;overflow:hidden;margin:10px 0}.meter div{height:100%;background:#6250b9;border-radius:20px}small,.muted{font-size:13px;color:#666174}nav{margin:24px 0;gap:8px;background:#efedf2;padding:5px;border-radius:19px}nav button{flex:1;background:none;white-space:nowrap;color:#625f70}nav .on{background:#272533;color:white}nav svg{margin-right:8px}h2{font-size:21px;margin:0}section{margin:18px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.row,.box{background:white;border:1px solid #e4e0e9;border-radius:22px;padding:17px;text-align:left;box-shadow:0 3px 0 #28203908}.row{min-height:101px;width:100%}.row b{display:block;font-size:17px}.row small{display:block;margin-top:3px}.tile{display:grid;place-items:center;border-radius:16px;width:52px;height:52px;flex:none}.tile svg{width:30px;height:30px}.tick{margin-left:auto;border:2px solid #d9d5e4;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none}.done{background:#f1faf6}.done .tick{background:#292635;color:white;border-color:#292635}.dark{background:#272533;color:white}.pink{background:#ffdbeb}.purple{background:#e7ddff}.box{margin:12px 0;overflow-wrap:anywhere}dialog{width:min(440px,94vw);border:0;padding:24px;border-radius:26px;color:inherit}dialog::backdrop{background:#20193166}input,textarea{width:100%;border:1px solid #d9d5e4;margin:6px 0 12px}input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin:10px}label{display:block}dialog button.dark{width:100%;margin-top:15px}.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.days button{border:1px solid #ddd9eb;padding:12px 3px}.days small{display:block}.days .on{background:#e5dbff;border-color:#9989cd}p{margin:12px 0}.tag{font-size:13px;background:#fff9;border-radius:50px;padding:5px 10px}#msg{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);border-radius:24px;padding:13px 20px;white-space:nowrap;pointer-events:none}#msg:empty{display:none}footer{text-align:center;margin-top:24px}footer button{background:none;font-size:14px}
+@media(max-width:830px){.scene{right:-45px;height:91%}.row{padding:13px;gap:9px}.tile{width:44px;height:46px}.row b{font-size:16px}main{padding:16px}.hero{padding:23px}}
+@media(max-width:690px){.grid{grid-template-columns:1fr}.scene{height:auto;width:68%;right:-10%}.hero{padding:18px 15px 48px}.hero .date{font-size:12px}strong{font-size:17px}nav button{padding:10px 2px;font-size:14px}nav svg{display:block;margin:0 auto 3px}header{gap:4px}header button{padding:10px}.tag{font-size:12px}.meter{width:43%}h1{font-size:23px}.hero b{font-size:14px}h2{font-size:18px}}
+select{font:inherit;background:white;color:inherit;border:1px solid #d9d5e4;border-radius:15px;padding:12px;width:100%;margin:6px 0 12px}dialog,.extra{overflow-wrap:anywhere}.extra>span{min-width:0}.extra .tick{min-width:32px}.season{display:none}#banner.winter .winter,#banner.spring .spring,#banner.summer .summer,#banner.autumn .autumn{display:inline}#banner.spring{background:linear-gradient(115deg,#ffebf3,#ffd4e7 60%,#f9e6ff)}#banner.summer{background:linear-gradient(115deg,#ddfaff,#b4eaff 68%,#92dbff)}#banner.autumn{background:linear-gradient(115deg,#fff0df,#ffdabf 65%,#ffcba0)}</style>
+<main><header><strong><svg width="39" height="38" viewBox="0 0 40 40"><path fill="#282532" d="M3 23L5 4Q7 1 15 10H25Q34 1 35 5L37 23Q38 37 20 37T3 23"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M13 20v3m14-3v3M18 26q2 3 4 0"/></svg> <span id="brand">冬休みクエスト</span></strong><div class="flex"><button onclick="go(2)" id="wallet"></button><button onclick="authorize(settings)" aria-label="おうちの人の設定" id="gear"></button></div></header>
+<div id="banner" class="hero winter"><svg aria-hidden="true" class="scene" viewBox="0 0 490 242" xmlns="http://www.w3.org/2000/svg">
+<defs><path id="spark" d="M0 -15Q2 -2 12 0Q2 2 0 15Q-2 2 -12 0Q-2 -2 0 -15" fill="#fff"/><g id="tree" fill="#fff" stroke="#bab4ec" stroke-width="2" stroke-linejoin="round"><path d="M0 0L-20 34H-12L-30 58H-18L-39 85H39L18 58H30L12 34H20Z"/></g><g id="bloom" fill="#ffb9d5" stroke="#b45280" stroke-width="1.8"><path transform="rotate(0)" d="M0 0C-14-6-10-24-4-21L0-17 4-21C10-24 14-6 0 0Z"/><path transform="rotate(72)" d="M0 0C-14-6-10-24-4-21L0-17 4-21C10-24 14-6 0 0Z"/><path transform="rotate(144)" d="M0 0C-14-6-10-24-4-21L0-17 4-21C10-24 14-6 0 0Z"/><path transform="rotate(216)" d="M0 0C-14-6-10-24-4-21L0-17 4-21C10-24 14-6 0 0Z"/><path transform="rotate(288)" d="M0 0C-14-6-10-24-4-21L0-17 4-21C10-24 14-6 0 0Z"/><circle r="5" fill="#ffe68a"/></g><g id="leaf"><path fill="#f49b5b" stroke="#a74e3d" stroke-width="2" d="M0 16L-20 7-14 4-20-8-7-3-8-14-4-11 0-24 5-10 10-14 8-3 20-8 14 4 20 7Z"/><path d="M0-9V23M-9 2L0 9 9 2" fill="none" stroke="#a74e3d" stroke-width="2"/></g><g id="cloud" fill="white"><path d="M-42 8Q-49-13-23-12C-17-42 16-39 21-13Q44-17 43 8Z"/></g></defs>
+<g class="season winter"><use href="#tree" x="440" y="96"/><use href="#tree" x="102" y="115"/><path d="M0 242Q99 171 229 187T490 164V242" fill="#f6f5ff"/><ellipse cx="276" cy="213" rx="150" ry="12" fill="#e1def6"/>
+<use href="#spark" x="70" y="74"/><use href="#spark" x="315" y="43"/><use href="#spark" x="402" y="81"/><use href="#spark" x="124" y="35"/>
+<g fill="white"><circle cx="365" cy="69" r="4"/><circle cx="97" cy="95" r="4"/><circle cx="468" cy="34" r="5"/><circle cx="36" cy="149" r="5"/><circle cx="275" cy="29" r="4"/></g>
+</g><g class="season spring"><path fill="#dcf4d6" d="M0 242Q108 174 219 192T490 161V242Z"/><ellipse cx="276" cy="214" rx="150" ry="11" fill="#b6ddcd"/><path d="M497 15Q447 19 405 66M448 32L444 73" fill="none" stroke="#84566a" stroke-width="7"/><use href="#bloom" transform="translate(482 24) rotate(8) scale(1.5)"/><use href="#bloom" transform="translate(445 39) rotate(-20) scale(1.1)"/><use href="#bloom" transform="translate(417 58) rotate(10) scale(0.88)"/><use href="#bloom" transform="translate(445 78) rotate(20) scale(0.6)"/><use href="#bloom" transform="translate(112 162) rotate(-10) scale(0.86)"/><use href="#bloom" transform="translate(80 198) rotate(2) scale(0.55)"/><use href="#bloom" transform="translate(435 188) rotate(-15) scale(1)"/><use href="#bloom" transform="translate(401 225) rotate(5) scale(0.5)"/><use href="#bloom" transform="translate(300 43) rotate(12) scale(0.45)"/><path fill="#ffa6c8" d="M95 70q33-6 6 16zM376 76q25 1 8 15zM459 139q-4-23 15-10z"/></g><g class="season summer"><circle fill="#fff4ac" cx="423" cy="53" r="38" stroke="#ffca61" stroke-width="5"/><use href="#cloud" transform="translate(114 65) rotate(0) scale(0.78)"/><use href="#cloud" transform="translate(456 91) rotate(0) scale(1)"/><use href="#cloud" transform="translate(311 36) rotate(0) scale(0.52)"/><path d="M65 203Q130 152 236 161T490 144V242H75" fill="#72d6e3"/><path stroke="white" stroke-width="4" d="M90 198h39m284-24h28m11-11h23"/><path fill="#ffefbd" d="M0 242Q108 174 219 192T490 161V242Z"/><ellipse cx="276" cy="214" rx="150" ry="11" fill="#ebcca4"/><g transform="translate(117 171) rotate(-18)" stroke="#544051" stroke-width="3"><circle r="24" fill="#fff"/><path fill="#ff978f" d="M0 0Q-10-19 0-24A24 24 0 0 1 24 0Q14-7 0 0M0 0Q-18-8-24 0A24 24 0 0 0 0 24Q-9 13 0 0"/><circle r="5" fill="#ffe380"/></g></g><g class="season autumn"><path fill="#ffe3b3" d="M0 242Q108 174 219 192T490 161V242Z"/><ellipse cx="276" cy="214" rx="150" ry="11" fill="#efbd93"/><path stroke="#8d5950" stroke-width="9" d="M451 185V94"/><path fill="#ffb14c" d="M421 146C380 126 404 84 419 73C448 13 500 82 496 119Q488 164 421 146"/><use href="#leaf" transform="translate(116 72) rotate(-22) scale(1)"/><use href="#leaf" transform="translate(78 157) rotate(25) scale(0.6)"/><use href="#leaf" transform="translate(308 41) rotate(12) scale(0.6)"/><use href="#leaf" transform="translate(383 80) rotate(32) scale(0.52)"/><use href="#leaf" transform="translate(429 182) rotate(22) scale(0.96)"/><use href="#leaf" transform="translate(131 218) rotate(-85) scale(0.7)"/><use href="#leaf" transform="translate(471 103) rotate(-18) scale(0.65)"/></g><g stroke="#292635" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M202 191Q126 220 136 158" stroke-width="19" fill="none"/><path fill="#292635" d="M183 139Q144 118 169 54Q176 44 206 71Q224 67 245 72Q281 43 282 62L287 103Q290 131 265 142Q293 220 249 211L232 208Q167 226 183 139Z"/>
+<path d="M196 101v8m53-8v8m-36 4q5 8 10 0q5 8 10 0" stroke="white" fill="none"/><path stroke="#ffacc8" stroke-width="7" d="M182 118h10m62 0h10"/>
+<g class="season winter"><path fill="#ffbcd8" d="M241 151l25 40 21-10-25-38"/><rect x="174" y="137" width="102" height="22" rx="11" fill="#ffbcd8"/><path stroke="white" stroke-width="6" d="M196 142v12m25-12v12m25-12v12"/></g><g class="season spring"><path fill="#ff91af" d="M222 149Q175 116 195 172L222 156Q268 185 249 136Z"/><circle cx="222" cy="152" r="8" fill="#ffe487"/></g><g class="season summer"><path fill="#a6ecf0" d="M177 136Q218 154 274 136L242 180 224 157 207 180Z"/><circle cx="224" cy="156" r="7" fill="#ffe784"/></g><g class="season autumn"><path fill="#de8160" d="M179 137Q213 151 272 136L257 163 234 156 212 179Z"/><circle cx="229" cy="151" r="6" fill="#ffe284"/></g>
+<path fill="white" d="M291 161Q283 119 325 111Q373 100 385 154Q420 174 392 182Q406 224 363 208Q346 222 325 208Q278 222 289 185Q260 177 291 161Z"/>
+<path d="M319 152v5m36-5v5m-23 5q5 6 10 0" fill="none"/><path stroke="#ffbcd8" stroke-width="8" d="M305 166h9m46 0h9"/>
+<g class="season winter"><g transform="rotate(12 345 108)"><path fill="#9adff1" d="M305 116Q312 69 343 75Q378 76 378 116"/><circle cx="343" cy="71" r="11" fill="white"/><rect x="300" y="105" rx="8" width="83" height="18" fill="#baf2ff"/></g></g><g class="season spring"><use href="#bloom" transform="translate(361 116) rotate(14) scale(0.85)"/><use href="#bloom" transform="translate(381 127) rotate(0) scale(0.45)"/></g><g class="season summer"><path fill="#ffe89d" d="M305 113Q310 65 344 74Q371 77 374 115Z"/><path fill="#ff978f" d="M307 100H371L375 113H304Z"/><ellipse cx="339" cy="114" rx="54" ry="9" fill="#ffe89d"/></g><g class="season autumn"><path stroke-width="6" d="M334 91l-6-12"/><path fill="#cd5654" d="M301 117C270 80 383 69 376 111L365 119Q335 108 301 117Z"/></g>
+<path fill="#ffe482" d="M130 90l5 12 14 2-10 10 2 14-12-7-13 6 3-14-10-10 14-1Z"/>
+<g id="crown"><path fill="#ffdf79" d="M196 64l-5-26 20 13 12-24 12 24 20-13-5 26Z"/></g></g></svg>
+<div id="hero"></div></div><nav id="nav"></nav><div id="view"></div><footer><small>このブラウザに保存</small><br><button onclick="authorize(settings)">おうちの人へ　›</button></footer></main>
+<dialog id="pop"></dialog><div id="msg" class="dark" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),paths=[
+'M5 3h14v18H5zM8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2',
+'M3 4h18v16H3zM3 9h18M9 4v16M15 4v16M3 15h18',
+'M12 22C8 18 4 14 4 10a8 8 0 1 1 16 0c0 4-4 8-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+'M3 3h18v18H3zM7 8h10M9 17l7-5m-7 0 7 5',
+'M6 18v-12l14-3v12M6 18a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0M20 15a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0M6 10l14-3',
+'M4 10v3a8 8 0 0 0 16 0v-3M2 3h4v7H2zM18 3h4v7h-4z',
+'M2 7h20v14H2zM8 7V4h8v3M2 13h20m-12 0v2h4v-2',
+'M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9',
+'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',
+'M2 9h20v4H2zM4 13v8h16v-8M12 9v12M12 9C0 9 5-3 12 9 19-3 24 9 12 9',
+'M3 6h18M3 12h18M3 18h18M8 4v4m9 2v4m-10 2v4',
+'M5 12l5 5L20 6']
+function icon(i){return '<svg class="ico" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'}
+const names=['スマイルゼミ','漢字プリント','都道府県プリント','計算ドリル','リコーダー','なわとび','お道具箱の整理'],colors=['#d9efff','#ffdeeb','#dcf5ed','#eee3ff','#ffeabf','#dce5ff','#fce0cf'],key='annualQuest.v1',start=Date.UTC(2026,11,24),date=d=>new Date(start+d*86400000),fmt=d=>(date(d).getUTCMonth()+1)+'/'+date(d).getUTCDate(),day=()=>Math.floor((Date.now()+32400000-start)/86400000),today=()=>Math.max(0,day())
+let s={log:{},used:[],off:[]},tab=0,d=today(),timer
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+delete s.cost;delete s.min;delete s.max
+s.extra??=[];
+const chores=['猫のトイレ掃除','玄関の靴をしまう','お風呂掃除','階段のほこり取り'],points=[4,2,2,2,3,3,2,3,1,4,2]
+const earned=r=>r.coins??1
+const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),records=()=>Object.values(s.log),get=(i,j=d)=>s.log[j+'-'+i],past=(i,j=d)=>records().filter(r=>r.i===i&&r.d<j),balance=()=>records().reduce((n,r)=>n+earned(r),0)-s.used.reduce((n,r)=>n+r.cost,0),spent=()=>s.used.filter(r=>r.d===day()).reduce((n,r)=>n+r.min,0)
+const weekday=j=>![0,6].includes(date(j).getUTCDay()),iso=j=>date(j).toISOString().slice(0,10),indexOfDate=v=>(Date.parse(v+'T00:00:00Z')-start)/86400000
+names[11]='学校の宿題';names[12]='明日の準備';points[11]=4;points[12]=2;colors[11]=colors[1];colors[12]=colors[2]
+names.push('水筒の片付け','連絡帳を親に出す','英会話教室に行く')
+points.push(1,1,6)
+colors.push('#d4f2f9','#ffe7bb','#eadfff')
+paths.push('M9 3h6v4H9zM9 7l-2 4v9q0 2 2 2h6q2 0 2-2v-9l-2-4M7 12h10M7 18h10','M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15','M4 4h16q2 0 2 2v10q0 2-2 2h-9l-6 4v-4H4q-2 0-2-2V6q0-2 2-2ZM7 9h10M7 13h6')
+const holidays=new Set('01-01 01-11 02-11 02-23 03-21 03-22 04-29 05-03 05-04 05-05 07-19 08-11 09-20 09-23 10-11 11-03 11-23'.split(' ').map(v=>'2027-'+v))
+s.breaks??=[{id:1,title:'冬休み',from:0,to:14,ids:[0,1,2,3,4,5,6],original:true}]
+const vacation=j=>s.breaks.find(b=>!b.hidden&&b.from<=j&&j<=b.to)
+const mediaLimit=j=>vacation(j)||!weekday(j)||holidays.has(iso(j))||s.off.includes(j)?240:120
+const toolbox=()=>records().find(r=>r.i===6&&r.end)
+s.omit??={}
+function included(i,j){return !!get(i,j)||!(s.omit[j]||[]).includes(i)}
+function tasks(j){return scheduled(j).filter(i=>included(i,j))}
+function scheduled(j){
+let b=vacation(j),sat=date(j).getUTCDay()===6
+let ids=b?b.ids.filter(i=>i!==15||sat):weekday(j)?[13,14,11,0,12]:sat?[15,0]:[0]
+let list=ids.filter(i=>!s.off.includes(j)&&!(i===6&&toolbox()&&j<toolbox().d)&&!past(i,j).some(r=>r.end))
+return [...new Set([...list,...names.map((_,i)=>i).filter(i=>get(i,j))])]
+}
+function hint(i,j=d){if(i===13)return "水筒をかばんから出して片付けよう";if(i===14)return "おうちの人に見せよう";if(i===15)return "教室から帰ったらチェックしよう";if(i===11)return "連絡帳を見て、宿題をしよう";if(i===12)return "時間割と持ち物をチェック";let n=past(i,j).length;return ['今日のミッションをやろう',n<2?(n+1)+'枚目をやろう':'見ないで全部書けるかな？',n<2?(n+1)+'枚目をやろう':'47都道府県を思い出そう','残りを進めよう','ハッピーバースデー・雨の公園','練習カードにも記入しよう','1回だけ ・ 足りないものを伝えよう'][i]}
+function notify(t){clearTimeout(timer);$('msg').textContent=t;timer=setTimeout(()=>$('msg').textContent='',2700)}
+function save(t,keep=false){try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。ブラウザの保存設定を確認してね。');return} if(!keep)closePanel();render();notify(t)}
+function modal(title,body){$('pop').innerHTML='<div class="flex spread"><h2>'+title+'</h2><button onclick="closePanel()">✕</button></div>'+body;if(!$('pop').open)$('pop').showModal()}
+function go(i){tab=i;d=today();render()}
+function progress(j){return tasks(j).concat(s.extra.filter(x=>x.breakId&&visible(x,j)).map(x=>x.id))}
+function season(j){return ['winter','spring','summer','autumn'][Math.floor(((date(j).getUTCMonth()+1)%12)/3)]}
+function render(){
+$('banner').className='hero '+season(d)
+let holiday=vacation(d)
+document.title=$('brand').textContent=holiday&&holiday.title.length<=5?holiday.title+'クエスト':'まいにちクエスト'
+
+let a=tasks(d),total=progress(d),n=total.filter(i=>get(i)).length,k=records().length
+$('gear').innerHTML=icon(10);$('wallet').innerHTML='<span class="coin">★</span> '+balance()+' 枚'
+$('crown').style.display=k>=10?'':'none'
+$('hero').innerHTML='<div class="date">'+fmt(d)+'（'+'日月火水木金土'[date(d).getUTCDay()]+'）　<span class="tag">'+(holiday?esc(holiday.title)+' あと'+(holiday.to-d+1)+'日':weekday(d)?'平日モード':'土日モード')+'</span></div><h1>'+(!total.length?'今日はひと休み':n===total.length?'ぜんぶできた！':n?'あと '+(total.length-n)+' つだよ！':'今日もいっしょに！')+'</h1><b>ミッション　'+n+' / '+total.length+'</b><div class="meter"><div style="width:'+(total.length?n/total.length*100:0)+'%"></div></div><small>くろ＆もち　Lv. '+(1+Math.floor(k/5))+'</small>'
+$('nav').innerHTML=['今日のこと','カレンダー','ごほうび'].map((v,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+icon(i+7)+v+'</button>').join('')
+let h=''
+if(tab===1)h='<label>日付を選ぶ<input type="date" min="2026-12-24" value="'+iso(d)+'" onchange="if(this.value&&this.validity.valid){d=indexOfDate(this.value);render()}"></label><div class="flex spread"><button onclick="d=Math.max(0,d-15);render()" '+(d<15?'disabled':'')+'>‹ 前へ</button><button onclick="go(1)">'+date(d).getUTCFullYear()+'年 ・ 今日へ</button><button onclick="d+=15;render()">次へ ›</button></div><div class="days">'+Array.from({length:15},(_,offset)=>{let j=Math.floor(d/15)*15+offset;let b=progress(j),c=b.filter(i=>get(i,j)).length;return '<button class="'+(j===d?'on':c&&c===b.length?'pink':'')+'" onclick="d='+j+';render()">'+fmt(j)+'（'+'日月火水木金土'[date(j).getUTCDay()]+'）<small>'+(!b.length?'お休み':c===b.length?'★ 完了':c+'/'+b.length)+'</small></button>'}).join('')+'</div><p><small>日付を選んで記録を確認。先の日の予定は進み具合で変わるよ。</small></p>'
+if(tab!==2){
+if(tab===1)h+='<button class="purple" onclick="authorize(editDay)">🔒 '+fmt(d)+' のクエストを編集</button>'
+h+='<section class="flex spread"><h2>'+(d===day()?'今日':fmt(d))+'のミッション</h2><small>★ はもらえるコイン</small></section><div class="grid">'+a.filter(i=>i!==6||!get(6)).map(i=>{let r=get(i);return '<button class="row '+(r?'done':'')+'" onclick="task('+i+')"><span class="tile" style="background:'+colors[i]+'">'+icon(i===11?1:i===12?6:i>=13?i-1:i)+'</span><span><b>'+names[i]+'</b><small>★ ＋'+(r?earned(r):points[i])+' 枚</small><small>'+(r?(r.end?'ぜんぶ完了！':'できた！　記録を見る'):hint(i))+'</small></span><span class="tick">'+(r?icon(11):'')+'</span></button>'}).join('')+'</div>'
+if(!total.length)h+='<p>ゆっくりすごそう。</p>'
+h+=extraList();if(chores.some((_,k)=>included(k+7,d)))h+='<section class="flex spread"><h2>お手伝いボーナス</h2><small>それぞれ1日1回</small></section><div class="grid">'+chores.map((title,k)=>{let i=k+7,r=get(i);if(!included(i,d))return "";return '<button class="row '+(r?'done':'')+'" onclick="helpTask('+i+')"><span class="tile" style="background:'+colors[k]+'">'+['🐈','👟','🛁','🧹'][k]+'</span><span><b>'+title+'</b><small>★ ＋'+points[i]+' 枚　'+(r?'できた！':'')+'</small></span><span class="tick">'+(r?icon(11):'')+'</span></button>'}).join('')+'</div>'
+let finished=!holiday?.original?[]:names.slice(0,7).filter((_,i)=>i!==6&&past(i).some(r=>r.end)),box=(holiday?.original||get(6))&&toolbox()
+if(finished.length||box&&box.d<=d)h+='<section><h2>★ クリア済み</h2></section>'+(finished.length?'<div class="box">'+finished.join('・')+'</div>':'')+(box&&box.d<=d?'<button class="row done" onclick="d='+box.d+';render();task(6)"><span class="tile" style="background:#fce0cf">'+icon(6)+'</span><span style="min-width:0;overflow-wrap:anywhere"><b>お道具箱の整理　'+fmt(box.d)+' 完了</b><small style="white-space:pre-wrap">足りないもの：'+esc(box.note)+'</small></span><span class="tick">'+icon(11)+'</span></button>':'')
+if(tab===1)h+='<button class="purple" onclick="authorize(rest)">'+(s.off.includes(d)?'🔒 お休みをやめる':'🔒 この日をお休みにする')+'</button>'
+}else{
+let cap=mediaLimit(day()),left=Math.max(0,cap-spent()),count=Math.floor(left/60)
+let reason=day()<0?'12/24から交換できるよ':!count?'今日の交換はここまで':balance()<10?'あと '+(10-balance())+' 枚':''
+h='<h2>ごほうびショップ</h2><div class="box purple"><h2>メディア使用権</h2><p>iPad・ゲーム・動画など、ぜんぶ合わせて使える時間だよ。</p><b>今日は'+(cap===240?'休日（4時間まで）':'平日（2時間まで）')+'</b><div class="meter"><div style="width:'+Math.min(100,spent()/cap*100)+'%"></div></div><p>交換ずみ '+spent()+'分 ／ '+cap+'分　・　あと最大 '+count+' 回</p><button style="width:100%" class="dark" '+(reason?'disabled':'')+' onclick="redeem()">60分　★ 10枚　'+(reason||'交換する')+'</button><p><small>コインは明日に持ちこせるよ。交換のきろくをおうちの人に見せて、使う時間を確認しよう。アプリやゲームは自動で止まらないよ。</small></p></div><h2>交換のきろく</h2>'+([...s.used].reverse().map(r=>'<div class="box">'+iso(r.d)+'　'+r.time+'　'+(r.media?'メディア使用権':'Roblox（以前の交換）')+' '+r.min+'分　−'+r.cost+'枚</div>').join('')||'<p>まだ交換していないよ。</p>')
+}
+$('view').innerHTML=h}
+</script>
+<script>
+function visible(x,j){return included(x.id,j)&&planned(x,j)}
+function planned(x,j){
+if(get(x.id,j))return true
+if(x.hidden||j<x.start)return false;if(x.breakId&&vacation(j)?.id!==x.breakId)return false;if(x.mode==='school')return !vacation(j)&&weekday(j)
+if(x.mode==='date')return j===x.start
+return x.mode==='daily'||!records().some(r=>r.i===x.id)
+}
+function frequency(x){return (x.breakId?esc(s.breaks.find(b=>b.id===x.breakId)?.title||'休み')+'限定・':'')+(x.mode==='school'?'平日だけ':x.mode==='date'?fmt(x.start)+'だけ':x.mode==='daily'?'毎日':'1回だけ')}
+function extraList(){
+let list=s.extra.filter(x=>visible(x,d))
+if(!list.length)return ''
+return '<section class="flex spread"><h2>おうちの人から</h2><small>追加クエスト</small></section><div class="grid">'+list.map(x=>{
+let r=get(x.id)
+return '<button class="row extra '+(r?'done':'')+'" onclick="extraTask('+x.id+')"><span class="tile purple">'+icon(9)+'</span><span><b>'+esc(x.title)+'</b><small>'+frequency(x)+'　★ ＋'+(r?earned(r):x.coins)+' 枚'+(r?'　できた！':'')+'</small></span><span class="tick">'+(r?icon(11):'')+'</span></button>'
+}).join('')+'</div>'
+}
+function extraTask(id){
+let x=s.extra.find(x=>x.id===id)
+if(!x||!visible(x,d))return
+modal(esc(x.title),'<p>'+frequency(x)+'　★ ＋'+(get(id)?earned(get(id)):x.coins)+' 枚</p>'+(get(id)?'<button onclick="undo('+id+')">完了を取り消す</button>':d>day()?'<p>この日になったら記録できるよ。</p>':'<button class="dark" onclick="extraDone('+id+')">できた！</button>'))
+}
+function extraDone(id){
+let x=s.extra.find(x=>x.id===id)
+if(!x||d>day()||get(id)||!visible(x,d))return
+s.log[d+'-'+id]={d,i:id,coins:x.coins};save('できたね！ ★ ＋'+x.coins+' 枚')
+}
+function manageExtra(){if(!allowed())return;
+modal('追加クエスト','<button class="dark" onclick="editExtra()">＋ 新しく追加</button><p><small>通常のミッションとは別に、お休みの日にも表示します。変更しても獲得済みのコインは変わりません。</small></p>'+s.extra.filter(x=>!x.hidden).map(x=>'<div class="box">'+esc(x.title)+'<br><small>'+frequency(x)+'　★ '+x.coins+'枚 '+(x.mode==='once'&&records().some(r=>r.i===x.id)?'・完了済み':'')+'</small><br><button class="purple" onclick="editExtra('+x.id+')">編集</button> <button onclick="hideExtra('+x.id+')">終了する</button></div>').join('')+'<button onclick="authorize(settings)">‹ 設定にもどる</button>')
+}
+function hideExtra(id){if(!allowed())return;if(!confirm('未完了の一覧から外しますか？ 完了記録とコインは残ります。'))return
+s.extra.find(x=>x.id===id).hidden=true;save('終了しました',true);manageExtra()}
+function editExtra(id,period=0){if(!allowed())return;
+let old=s.extra.find(x=>x.id===id),x=old||{title:'',coins:2,mode:period?'daily':'once',start:period?s.breaks.find(b=>b.id===period).from:today(),breakId:period}
+modal(id?'クエストを編集':'クエストを追加','<form id="extraForm"><label>やること<input required id="extraTitle" maxlength="50" placeholder="例：洗濯物をたたむ" value="'+esc(x.title)+'"></label><label>コイン数<input id="extraCoins" type="number" inputmode="numeric" min="1" max="99" required value="'+x.coins+'"></label><label>表示する日<select id="extraMode">'+[['once','1回だけ（終わるまで表示）'],['daily','毎日'],['school','平日だけ（長期休みを除く）'],['date','指定した日だけ']].map(([v,t])=>'<option value="'+v+'" '+(x.mode===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>対象期間<select id="period"><option value="0">制限なし</option>'+s.breaks.filter(b=>!b.hidden||b.id===x.breakId).map(b=>'<option value="'+b.id+'" '+(b.id===x.breakId?'selected':'')+'>'+esc(b.title)+' '+iso(b.from)+' 〜 '+iso(b.to)+'</option>').join('')+'</select></label><label>開始日・指定日<input id="extraDay" type="date" required min="2026-12-24" value="'+iso(x.start)+'"></label><button class="dark">保存する</button></form><button onclick="manageExtra()">もどる</button>')
+$('period').onchange=()=>{let b=s.breaks.find(b=>b.id===+$('period').value);if(b)$('extraDay').value=iso(b.from)}
+$('extraForm').onsubmit=e=>{e.preventDefault();putExtra(id,$('extraTitle').value.trim(),+$('extraCoins').value,$('extraMode').value,indexOfDate($('extraDay').value),+$('period').value)}
+}
+function putExtra(id,title,coins,mode,start,breakId=0){if(!allowed())return;
+let b=s.breaks.find(b=>b.id===breakId)
+if(b&&(b.hidden||mode==='school'||start<b.from||start>b.to))return alert('長期休み内の日付と「毎日」「1回だけ」「指定した日だけ」のいずれかを選んでください。')
+if(!Number.isInteger(start)||start<0||!title||!Number.isInteger(coins)||coins<1||coins>99)return alert('やることと1〜99枚のコイン数を入力してください。')
+let x=s.extra.find(x=>x.id===id)
+if(!x){x={id:100+s.extra.length};s.extra.push(x)}
+Object.assign(x,{title,coins,mode,start,breakId})
+save('保存しました',true);manageExtra()
+}
+function helpTask(i){
+modal(chores[i-7],'<p>お手伝いボーナス　★ ＋'+points[i]+' 枚</p>'+(get(i)?'<p>この日はクリア済みだよ。</p><button onclick="undo('+i+')">完了を取り消す</button>':d>day()?'<p>この日になったら記録できるよ。</p>':'<button class="dark" onclick="helpDone('+i+')">できた！</button>'))}
+function helpDone(i){if(!included(i,d)||d>day()||get(i)||!chores[i-7])return;s.log[d+'-'+i]={i,d,coins:points[i]};save('お手伝いありがとう！ ★ ＋'+points[i]+' 枚')}
+function task(i){
+let r=get(i),prev=past(i).sort((a,b)=>b.d-a.d)[0],later=records().some(x=>x.i===i&&x.d>d),canEnd=i===3||([1,2].includes(i)&&past(i).length>=1)
+let note=i===6?'足りないもの（なければ「なし」）':i===3?'どこまで進んだ？（例 32ページ）':i===1||i===2?'もう一度練習したいもの':'ひとことメモ'
+modal(names[i],'<p>'+hint(i)+'</p>'+(prev?.note?'<p class="box">前回　'+esc(prev.note)+'</p>':'')+'<label>'+note+'<textarea id="note" rows="2" maxlength="300">'+esc(r?.note)+'</textarea></label>'+(canEnd?'<label><input type="checkbox" id="end" '+(r?.end?'checked':'')+(later?' disabled':'')+'>'+['','すべての漢字を書けた','47都道府県を覚えた','残りを全部おわらせた'][i]+'</label><small>チェックすると次の日からは出ないよ。'+(later?'後の日に記録があります。':'')+'</small>':'')+(d>day()?'<p>この日になったら記録できるよ。</p>':'<button class="dark" onclick="complete('+i+')">'+(r?'記録を保存':'できた！　★ ＋'+points[i])+'</button>'+(r?'<button onclick="undo('+i+')">完了を取り消す</button>':'')))}
+function complete(i){
+if(!tasks(d).includes(i)||d>day()||i===6&&toolbox()&&!get(6))return
+let note=$('note').value.trim(),r=get(i)
+if(i===6&&!note)return alert('足りないものを書こう。なければ「なし」と書いてね。')
+s.log[d+'-'+i]={i,d,note,coins:r?earned(r):points[i],end:i===6||!!$('end')?.checked}
+save(r?'記録を保存したよ':'やったね！ ★ ＋'+points[i]+' 枚')}
+function undo(i){
+if(!get(i)||balance()<earned(get(i)))return alert('コインを交換ずみです。交換のきろくを確認してね。')
+if([1,2].includes(i)&&past(i).length<2&&records().some(r=>r.i===i&&r.d>d))return alert('このプリントのあとの記録から取り消してね。')
+delete s.log[d+'-'+i];save('完了を取り消したよ')}
+function dayGroups(j){
+return [['ミッション',scheduled(j).map(i=>[i,names[i]])],['おうちの人から',s.extra.filter(x=>planned(x,j)).map(x=>[x.id,x.title])],['お手伝い',chores.map((title,k)=>[7+k,title])]]
+}
+function editDay(){
+if(!allowed())return
+let body='<p>この日だけ、外したい項目のチェックを外してください。もう一度チェックすると元に戻せます。</p>'
+if(s.off.includes(d))body+='<p>お休みの日です。通常のミッションはカレンダーで「お休みをやめる」と編集できます。</p>'
+body+='<form id="dayForm">'+dayGroups(d).map(([name,rows])=>!rows.length?'':'<div class="box"><b>'+name+'</b>'+rows.map(([i,title])=>'<label><input type="checkbox" id="keep'+i+'" '+(included(i,d)?'checked ':'')+(get(i)?'disabled':'')+'>'+esc(title)+(get(i)?'（完了済み）':'')+'</label>').join('')+'</div>').join('')+'<button type="button" class="purple" onclick="this.form.querySelectorAll(&quot;input&quot;).forEach(c=>c.checked=true)">すべて戻す</button><button class="dark">'+fmt(d)+' の予定を保存</button></form>'
+modal(fmt(d)+' のクエストを編集',body)
+$('pop').scrollTop=0
+$('dayForm').onsubmit=e=>{e.preventDefault();saveDay()}
+}
+function saveDay(){
+if(!allowed())return
+let omitted=dayGroups(d).flatMap(([,rows])=>rows.map(([i])=>i)).filter(i=>!get(i)&&!$('keep'+i).checked)
+if(omitted.length)s.omit[d]=omitted
+else delete s.omit[d]
+save(fmt(d)+' の予定を保存しました')
+}
+function rest(){if(!allowed())return;closePanel();if(tasks(d).some(i=>get(i)))return alert('記録のある日はお休みにできません。');s.off=s.off.includes(d)?s.off.filter(j=>j!==d):[...s.off,d];save('予定を変更したよ')}
+function redeem(){modal('メディア使用権','<p>★ 10枚を使って、iPadやゲームを合わせて60分使えるよ。</p><button class="dark" onclick="exchange()">交換しておうちの人に見せる</button>')}
+function exchange(){if(day()<0||balance()<10||spent()+60>mediaLimit(day()))return
+s.used.push({d:day(),media:true,min:60,cost:10,time:new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})});save('おうちの人に見せてね')}
+let unlocked=false,lockTimer
+function lock(){unlocked=false;clearTimeout(lockTimer)}
+function closePanel(){lock();$('pop').close()}
+function allowed(){return unlocked&&$('pop').open}
+function authorize(action){
+if(allowed())return action()
+lock()
+let stored=localStorage.getItem('annualQuest.v1.parent')
+modal(stored?'おうちの人へ':'初回の保護者設定','<form id="access"><label>保護者用の暗証番号<input id="pin" type="password" maxlength="4" minlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" required></label>'+(stored?'':'<label>確認のため再入力<input type="password" inputmode="numeric" id="again" required maxlength="4"></label><small>このブラウザだけで使う新しい4桁を設定します。スクリーンタイムとは別の番号にしてください。</small>')+'<p id="error" role="alert"></p><button class="dark">開く</button></form>')
+let form=$('access'),field=$('pin')
+field.focus()
+form.onsubmit=async e=>{
+e.preventDefault()
+let input=field.value;field.value=''
+try{
+if(!stored&&input!==$('again').value){$('error').textContent='番号が一致しません。';$('again').value='';return}
+let salt=stored?JSON.parse(stored).salt:Array.from(crypto.getRandomValues(new Uint8Array(16))).join('-')
+let enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(input),'PBKDF2',false,['deriveBits'])
+let digest=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),hash:'SHA-256',iterations:150000},key,256)
+if(!$('pop').open||form!==$('access'))return
+let check=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')
+if(!stored)localStorage.setItem('annualQuest.v1.parent',JSON.stringify({salt,check}))
+if(stored&&check!==JSON.parse(stored).check){$('error').textContent='暗証番号が違います。';field.focus();return}
+unlocked=true;lockTimer=setTimeout(closePanel,120000);action()
+}catch{if($('error'))$('error').textContent='認証できません。安全な接続のブラウザで開いてください。'}
+}}
+$('pop').addEventListener('close',()=>{if(!$('pop').open)lock()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(unlocked||$('access')&&$('pop').open))closePanel()})
+function breakList(){
+if(!allowed())return
+modal('長期休みの設定','<button class="dark" onclick="breakEdit()">＋ 長期休みを追加</button><p><small>開始日から終了日まで、曜日別の予定に代わって表示します。メディア使用権は1日4時間までです。</small></p>'+s.breaks.filter(b=>!b.hidden).sort((a,b)=>a.from-b.from).map(b=>'<div class="box"><b>'+esc(b.title)+'</b><br><small>'+iso(b.from)+' 〜 '+iso(b.to)+'</small><p>'+b.ids.map(i=>names[i]).join('・')+'</p>'+s.extra.filter(x=>!x.hidden&&x.breakId===b.id).map(x=>'<button class="purple" onclick="editExtra('+x.id+')">'+esc(x.title)+' ›</button>').join('')+'<button class="dark" onclick="editExtra(null,'+b.id+')">＋ この期間だけの宿題</button><button onclick="breakEdit('+b.id+')">期間・内容を編集</button><button onclick="removeBreak('+b.id+')">解除</button><button class="purple" onclick="closePanel();tab=1;d='+b.from+';render()">開始日を見る</button></div>').join('')+'<button onclick="settings()">‹ 設定へ</button>')
+$('pop').scrollTop=0}
+function breakEdit(id){
+if(!allowed())return
+let b=s.breaks.find(b=>b.id===id)||{title:'',from:Math.max(d,today()),to:Math.max(d,today())+6,ids:[0,15]}
+let options=b.original?[0,1,2,3,4,5,6,15]:[0,5,15]
+modal('長期休みを'+(id?'編集':'追加'),'<form id="vac"><label>休みの名前<input id="vacName" required maxlength="10" placeholder="例：夏休み" value="'+esc(b.title)+'"></label><label>開始日<input id="vacFrom" required type="date" min="2026-12-24" value="'+iso(b.from)+'"></label><label>終了日（この日も含む）<input id="vacTo" required type="date" min="2026-12-24" value="'+iso(b.to)+'"></label><b>休み中のミッション</b>'+options.map(i=>'<label><input id="v'+i+'" type="checkbox" '+(b.ids.includes(i)?'checked':'')+'>'+names[i]+(i===15?'（土曜のみ）':'')+'</label>').join('')+'<p><small>お手伝いと通常の「毎日」の追加クエストは続きます。休み専用の宿題は保存後に追加できます。</small></p><button class="dark">保存する</button></form><button onclick="breakList()">戻る</button>')
+$('pop').scrollTop=0
+$('vac').onsubmit=e=>{e.preventDefault();storeBreak(id,$('vacName').value.trim(),indexOfDate($('vacFrom').value),indexOfDate($('vacTo').value),options.filter(i=>$('v'+i).checked))}}
+function storeBreak(id,title,from,to,ids){
+if(!allowed())return
+if(!title||!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<from)return alert('名前と開始日・終了日を確認してください。')
+if(s.breaks.some(b=>b.id!==id&&!b.hidden&&from<=b.to&&to>=b.from))return alert('ほかの長期休みと日付が重なっています。')
+let b=s.breaks.find(b=>b.id===id)
+if(!b){b={id:s.breaks.length+1};s.breaks.push(b)}
+for(let x of s.extra.filter(x=>x.breakId===b.id&&x.mode!=='date'&&x.start===b.from))x.start=from
+Object.assign(b,{title,from,to,ids});save('長期休みを保存しました',true);breakList()}
+function removeBreak(id){
+if(!allowed()||!confirm('この休みの設定を解除しますか？ 期間限定の宿題も非表示になります。完了記録とコインは残ります。'))return
+s.breaks.find(b=>b.id===id).hidden=true;save('解除しました',true);breakList()}
+function settings(){if(!allowed())return;modal('おうちの人へ','<button class="dark" onclick="breakList()">長期休みの設定</button><p></p><button class="purple" onclick="editDay()">'+fmt(d)+' のクエストを編集</button><button class="dark" onclick="manageExtra()">＋ 追加クエストの管理</button><p><small>長期休みが終わると曜日別の予定に戻ります。設定画面は閉じたときと、開いてから2分後にロックします。</small></p><div class="box"><b>メディア使用権</b><p>10コインで60分<br>平日は2時間、休日は4時間まで</p><small>iPadやゲームなどを合算します。長期休み・土日・2027年の祝日と振替休日・お休みに設定した日が休日です。実際の利用時間は保護者が管理してください。</small></div>'+(s.used.length?'<button onclick="refund()">直近の交換を取り消す</button>':''))
+}
+function refund(){if(!allowed())return;if(confirm('直近の交換を取り消し、コインを戻しますか？')){s.used.pop();save('コインを戻しました')}}
+let previous=day()
+function refresh(){if(previous!==day()){lock();previous=day();$('pop').close();go(0)}}
+document.addEventListener('visibilitychange',refresh);setInterval(refresh,30000);render()
+if(!localStorage.getItem('annualQuest.v1.parent'))authorize(settings)
+</script></html>
