@@ -55,6 +55,16 @@ const holidays=new Set('01-01 01-11 02-11 02-23 03-21 03-22 04-29 05-03 05-04 05
 s.breaks??=[{id:1,title:'冬休み',from:0,to:14,ids:[0,1,2,3,4,5,6],original:true}]
 const vacation=j=>s.breaks.find(b=>!b.hidden&&b.from<=j&&j<=b.to)
 const mediaLimit=j=>vacation(j)||!weekday(j)||holidays.has(iso(j))||s.off.includes(j)?240:120
+const rewardRates=Object.freeze({15:3,60:10})
+function rewardReason(min){
+  if(!Object.prototype.hasOwnProperty.call(rewardRates,min))return '交換内容を確認してね'
+  const left=Math.max(0,mediaLimit(day())-spent()),cost=rewardRates[min]
+  if(day()<0)return '12/24から交換できるよ'
+  if(left<15)return '今日の交換はここまで'
+  if(left<min)return '残り時間が足りないよ'
+  if(balance()<cost)return 'あと '+(cost-balance())+' 枚必要'
+  return ''
+}
 const toolbox=()=>records().find(r=>r.i===6&&r.end)
 s.omit??={}
 function included(i,j){return !!get(i,j)||!(s.omit[j]||[]).includes(i)}
@@ -93,9 +103,12 @@ let finished=!holiday?.original?[]:names.slice(0,7).filter((_,i)=>i!==6&&past(i)
 if(finished.length||box&&box.d<=d)h+='<section><h2>★ クリア済み</h2></section>'+(finished.length?'<div class="box">'+finished.join('・')+'</div>':'')+(box&&box.d<=d?'<button class="row done" onclick="d='+box.d+';render();task(6)"><span class="tile" style="background:#fce0cf">'+icon(6)+'</span><span style="min-width:0;overflow-wrap:anywhere"><b>お道具箱の整理　'+fmt(box.d)+' 完了</b><small style="white-space:pre-wrap">足りないもの：'+esc(box.note)+'</small></span><span class="tick">'+icon(11)+'</span></button>':'')
 if(tab===1)h+='<button class="purple" onclick="authorize(rest)">'+(s.off.includes(d)?'🔒 お休みをやめる':'🔒 この日をお休みにする')+'</button>'
 }else{
-let cap=mediaLimit(day()),left=Math.max(0,cap-spent()),count=Math.floor(left/60)
-let reason=day()<0?'12/24から交換できるよ':!count?'今日の交換はここまで':balance()<10?'あと '+(10-balance())+' 枚':''
-h='<h2>ごほうびショップ</h2><div class="box purple"><h2>メディア使用権</h2><p>iPad・ゲーム・動画など、ぜんぶ合わせて使える時間だよ。</p><b>今日は'+(cap===240?'休日（4時間まで）':'平日（2時間まで）')+'</b><div class="meter"><div style="width:'+Math.min(100,spent()/cap*100)+'%"></div></div><p>交換ずみ '+spent()+'分 ／ '+cap+'分　・　あと最大 '+count+' 回</p><button style="width:100%" class="dark" '+(reason?'disabled':'')+' onclick="redeem()">60分　★ 10枚　'+(reason||'交換する')+'</button><p><small>コインは明日に持ちこせるよ。交換のきろくをおうちの人に見せて、使う時間を確認しよう。アプリやゲームは自動で止まらないよ。</small></p></div><h2>交換のきろく</h2>'+([...s.used].reverse().map(r=>'<div class="box">'+iso(r.d)+'　'+r.time+'　'+(r.media?'メディア使用権':'Roblox（以前の交換）')+' '+r.min+'分　−'+r.cost+'枚</div>').join('')||'<p>まだ交換していないよ。</p>')
+let cap=mediaLimit(day()),left=Math.max(0,cap-spent())
+let buttons=[15,60].map(min=>{
+  let cost=rewardRates[min],reason=rewardReason(min),title=min===15?'ちょこっとごほうび':'たっぷりごほうび'
+  return '<div class="box" style="margin:10px 0"><b>'+title+'</b><small style="display:block;margin:4px 0 10px">'+min+'分　★ '+cost+'枚'+(min===60?'　（まとめてお得！）':'')+'</small><button style="width:100%" class="dark" '+(reason?'disabled':'')+' onclick="redeem('+min+')">'+(reason||'交換する')+'</button></div>'
+}).join('')
+h='<h2>ごほうびショップ</h2><div class="box purple"><h2>メディア使用権</h2><p>iPad・ゲーム・動画など、ぜんぶ合わせて使える時間だよ。</p><b>今日は'+(cap===240?'休日（4時間まで）':'平日（2時間まで）')+'</b><div class="meter"><div style="width:'+Math.min(100,spent()/cap*100)+'%"></div></div><p>交換ずみ '+spent()+'分 ／ '+cap+'分<br><b>今日の残り時間：'+left+'分</b></p>'+buttons+'<p><small>コインは明日に持ちこせるよ。交換のきろくをおうちの人に見せて、使う時間を確認しよう。アプリやゲームは自動で止まらないよ。</small></p></div><h2>交換のきろく</h2>'+([...s.used].reverse().map(r=>'<div class="box">'+iso(r.d)+'　'+r.time+'　'+(r.media?'メディア使用権':'Roblox（以前の交換）')+' '+r.min+'分　−'+r.cost+'枚</div>').join('')||'<p>まだ交換していないよ。</p>')
 }
 $('view').innerHTML=h}
 </script>
@@ -183,9 +196,18 @@ else delete s.omit[d]
 save(fmt(d)+' の予定を保存しました')
 }
 function rest(){if(!allowed())return;closePanel();if(tasks(d).some(i=>get(i)))return alert('記録のある日はお休みにできません。');s.off=s.off.includes(d)?s.off.filter(j=>j!==d):[...s.off,d];save('予定を変更したよ')}
-function redeem(){modal('メディア使用権','<p>★ 10枚を使って、iPadやゲームを合わせて60分使えるよ。</p><button class="dark" onclick="exchange()">交換しておうちの人に見せる</button>')}
-function exchange(){if(day()<0||balance()<10||spent()+60>mediaLimit(day()))return
-s.used.push({d:day(),media:true,min:60,cost:10,time:new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})});save('おうちの人に見せてね')}
+function redeem(min){
+  let reason=rewardReason(min)
+  if(reason){notify(reason);return}
+  let cost=rewardRates[min]
+  modal('メディア使用権','<p>★ '+cost+'枚を使って、iPadやゲームを合わせて'+min+'分使えるよ。</p><button class="dark" onclick="exchange('+min+')">交換しておうちの人に見せる</button>')
+}
+function exchange(min){
+  let reason=rewardReason(min)
+  if(reason){closePanel();render();notify(reason);return}
+  s.used.push({d:day(),media:true,min,cost:rewardRates[min],time:new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})})
+  save('おうちの人に見せてね')
+}
 let unlocked=false,lockTimer
 function lock(){unlocked=false;clearTimeout(lockTimer)}
 function closePanel(){lock();$('pop').close()}
@@ -236,7 +258,7 @@ Object.assign(b,{title,from,to,ids});save('長期休みを保存しました',tr
 function removeBreak(id){
 if(!allowed()||!confirm('この休みの設定を解除しますか？ 期間限定の宿題も非表示になります。完了記録とコインは残ります。'))return
 s.breaks.find(b=>b.id===id).hidden=true;save('解除しました',true);breakList()}
-function settings(){if(!allowed())return;modal('おうちの人へ','<button class="dark" onclick="breakList()">長期休みの設定</button><p></p><button class="purple" onclick="editDay()">'+fmt(d)+' のクエストを編集</button><button class="dark" onclick="manageExtra()">＋ 追加クエストの管理</button><p><small>長期休みが終わると曜日別の予定に戻ります。設定画面は閉じたときと、開いてから2分後にロックします。</small></p><div class="box"><b>メディア使用権</b><p>10コインで60分<br>平日は2時間、休日は4時間まで</p><small>iPadやゲームなどを合算します。長期休み・土日・2027年の祝日と振替休日・お休みに設定した日が休日です。実際の利用時間は保護者が管理してください。</small></div>'+(s.used.length?'<button onclick="refund()">直近の交換を取り消す</button>':''))
+function settings(){if(!allowed())return;modal('おうちの人へ','<button class="dark" onclick="breakList()">長期休みの設定</button><p></p><button class="purple" onclick="editDay()">'+fmt(d)+' のクエストを編集</button><button class="dark" onclick="manageExtra()">＋ 追加クエストの管理</button><p><small>長期休みが終わると曜日別の予定に戻ります。設定画面は閉じたときと、開いてから2分後にロックします。</small></p><div class="box"><b>メディア使用権</b><p>3コインで15分<br>10コインで60分<br>平日は2時間、休日は4時間まで</p><small>iPadやゲームなどを合算します。長期休み・土日・2027年の祝日と振替休日・お休みに設定した日が休日です。実際の利用時間は保護者が管理してください。</small></div>'+(s.used.length?'<button onclick="refund()">直近の交換を取り消す</button>':''))
 }
 function refund(){if(!allowed())return;if(confirm('直近の交換を取り消し、コインを戻しますか？')){s.used.pop();save('コインを戻しました')}}
 let previous=day()
